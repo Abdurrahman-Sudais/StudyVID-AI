@@ -5,7 +5,16 @@ from moviepy.editor import ColorClip, TextClip, CompositeVideoClip, AudioFileCli
 import uvicorn
 import os
 
-client = Groq(api_key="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")
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+groq_api_key = os.getenv("GROQ_API_KEY")
+if not groq_api_key:
+    raise ValueError("GROQ_API_KEY is missing in environment variables.")
+
+client = Groq(api_key=groq_api_key)
 app = FastAPI()
 
 def call_groq(prompt):
